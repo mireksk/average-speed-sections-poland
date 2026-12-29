@@ -1,0 +1,39 @@
+name: Update the list
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the script
+        run: python3 -m unittest
+
+      - name: Ask OpenStreetMap
+        run: |
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 60 --max-time 180 \
+            -A average-speed-section-list --data-urlencode data@query.overpassql \
+            -o overpass.json https://overpass-api.de/api/interpreter
+
+      # Writes nothing, and fails, when the answer is broken or lacks many of the sections.
+      - name: Build the list
+        run: python3 build.py overpass.json corrections.json poland.txt
+
+      # The date in the list changes every time. That is meant: GitHub stops the schedule of a
+      # repository without a commit for 60 days.
+      - name: Publish it
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add poland.txt
+          git diff --cached --quiet || git commit -m "List of $(date -u +%F)"
+          git push
