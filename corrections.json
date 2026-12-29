@@ -1,0 +1,59 @@
+{
+  "note": "Checked against the CANARD register as of 2026-10-19. \"add\" covers both directions.",
+  "drop": {
+    "6696774": "not in the CANARD register of 2026-10-19 and without a device number",
+    "6696775": "not in the CANARD register of 2026-10-19 and without a device number",
+    "6696787": "not in the CANARD register of 2026-10-19 and without a device number",
+    "6696788": "not in the CANARD register of 2026-10-19 and without a device number",
+    "6698981": "not in the CANARD register of 2026-10-19 and without a device number",
+    "6698982": "not in the CANARD register of 2026-10-19 and without a device number",
+    "21454307": "178 m, without a device number and an operator"
+  },
+  "add": [
+    {
+      "name": "DK94 Tarnów",
+      "limit": 100,
+      "length": 4390,
+      "line": [
+        [
+          49.99255,
+          20.99456
+        ],
+        [
+          50.00827,
+          21.04911
+        ]
+      ]
+    },
+    {
+      "name": "DK78 Wilcza",
+      "limit": 90,
+      "length": 2200,
+      "line": [
+        [
+          50.19942,
+          18.58158
+        ],
+        [
+          50.21522,
+          18.60022
+        ]
+      ]
+    },
+    {
+      "name": "A1 Wąsosz",
+      "limit": 140,
+      "length": 15370,
+      "line": [
+        [
+          50.74061,
+          19.05147
+        ],
+        [
+          50.60525,
+          19.03198
+        ]
+      ]
+    }
+  ]
+}
